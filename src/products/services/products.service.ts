@@ -1,27 +1,21 @@
 import { Injectable } from '@nestjs/common';
-import { PrismaService } from '../../prisma/prisma.service';
+import { ProductRepository } from '../repositories/product.repository';
 import { CreateProductDto } from '../dto/create-product.dto';
 import { UpdateProductDto } from '../dto/update-product.dto';
 
 @Injectable()
 export class ProductsService {
-  constructor(private prisma: PrismaService) {}
+  constructor(private productRepository: ProductRepository) {}
   async create(createProductDto: CreateProductDto) {
-    return await this.prisma.product.create({
-      data: createProductDto,
-    });
+    return await this.productRepository.create(createProductDto);
   }
 
   async findAll() {
-    return await this.prisma.product.findMany();
+    return await this.productRepository.findAll();
   }
 
   async findOne(id: number) {
-    return await this.prisma.product.findUnique({
-      where: {
-        id,
-      },
-    });
+    return await this.productRepository.findOne(id);
   }
 
   async update(id: number, updateProductDto: UpdateProductDto) {
@@ -29,19 +23,10 @@ export class ProductsService {
     if (!product) {
       throw new Error('Product not found');
     }
-    return await this.prisma.product.update({
-      where: {
-        id,
-      },
-      data: updateProductDto,
-    });
+    return await this.productRepository.update(id, updateProductDto);
   }
 
   async remove(id: number) {
-    return await this.prisma.product.delete({
-      where: {
-        id,
-      },
-    });
+    return await this.productRepository.remove(id);
   }
 }
