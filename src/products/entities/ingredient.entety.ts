@@ -9,4 +9,6 @@ export class Ingredient {
   description: string;
   @ApiProperty({ example: 25 })
   price: number;
+  @ApiProperty({ example: 1 })
+  productId: number;
 }

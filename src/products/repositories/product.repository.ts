@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import { Product } from '@prisma/client';
 import { CreateProductDto } from '../dto/create-product.dto';
+import { ResponseProductDto } from '../dto/response-product.dto';
 
 @Injectable()
 export class ProductRepository {
@@ -15,8 +16,8 @@ export class ProductRepository {
     return await this.prisma.product.findMany();
   }
 
-  async findOne(id: number): Promise<Product | null> {
-    return await this.prisma.product.findUnique({ where: { id } });
+  async findOne(id: number): Promise<ResponseProductDto | null> {
+    return await this.prisma.product.findUnique({ where: { id }, include: { ingredients: true } });
   }
 
   async update(id: number, data: Partial<Product>): Promise<Product> {

@@ -13,4 +13,7 @@ export class UpdateIngredientDto {
   @ApiProperty()
   @IsNumber()
   price: number;
+  @ApiProperty()
+  @IsNumber()
+  productId: number;
 }

@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { ProductRepository } from '../repositories/product.repository';
 import { CreateProductDto } from '../dto/create-product.dto';
 import { UpdateProductDto } from '../dto/update-product.dto';
+import { ResponseProductDto } from '../dto/response-product.dto';
 
 @Injectable()
 export class ProductsService {
@@ -14,7 +15,7 @@ export class ProductsService {
     return await this.productRepository.findAll();
   }
 
-  async findOne(id: number) {
+  async findOne(id: number): Promise<ResponseProductDto | null> {
     return await this.productRepository.findOne(id);
   }
 
